@@ -22,6 +22,14 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s -w -X main.versi
 # never jumps to a new release unannounced. Bump it together with dependency audits.
 FROM alpine:3.24
 
+# Pull Alpine security fixes published after the alpine:3.24 tag was last rebuilt
+# (the tag can lag the 3.24 repos by weeks: 1.6.17 shipped openssl 3.5.9-r0 and
+# busybox -r31 with fixes already available). Same pattern as frontend/Dockerfile:
+# APK_REFRESH changes on every CI run, so the CI layer cache cannot replay an old
+# package set while the base image digest is unchanged.
+ARG APK_REFRESH=local
+RUN apk upgrade --no-cache
+
 WORKDIR /app
 
 # Copia file dal builder
