@@ -8,7 +8,9 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginxinc/nginx-unprivileged:1.30-alpine
+# nginx/, not nginxinc/: upstream moved the image and the old Docker Hub repository
+# is frozen at 1.30.6, so it never receives the security fixes of later releases.
+FROM nginx/nginx-unprivileged:1.30-alpine
 
 # Pull Alpine security fixes that landed after the upstream image was built
 # (e.g. brotli-libs/curl CVEs fixed in the 3.24 repos while the 1.30-alpine tag

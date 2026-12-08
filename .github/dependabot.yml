@@ -36,7 +36,7 @@ updates:
       # nginx odd minors are the mainline branch; the project runs stable (even
       # minors) only. Dependabot has no "odd only" matcher, so each odd branch is
       # listed explicitly (Ruby requirement syntax): extend when 1.39 is near.
-      - dependency-name: "nginxinc/nginx-unprivileged"
+      - dependency-name: "nginx/nginx-unprivileged"
         versions:
           - "~> 1.31.0"
           - "~> 1.33.0"

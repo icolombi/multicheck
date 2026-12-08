@@ -67,7 +67,7 @@ not reuse numbers from CLAUDE.md or from memory.
 |-------|------|
 | `go.mod` | `go` and `toolchain` directives, direct and `// indirect` requirements |
 | `Dockerfile` | `FROM golang:…`, `FROM alpine:…`, `GOTOOLCHAIN` |
-| `frontend/Dockerfile` | `FROM node:…`, `FROM nginxinc/nginx-unprivileged:…` |
+| `frontend/Dockerfile` | `FROM node:…`, `FROM nginx/nginx-unprivileged:…` |
 | `docker-compose.yml` | `valkey/valkey:…`, `node:…` (frontend-dev) |
 | `deploy/azure/*.tf` | `valkey_image` default in `variables.tf` (the production Valkey sidecar); `image_tag` in `terraform.tfvars` is the release, not a dependency |
 | `.github/workflows/*.yml` | every `uses: owner/action@vN`, `node-version`, `go-version(-file)` |
@@ -87,7 +87,7 @@ Run the checks that apply; run independent ones in parallel.
   and compare against the policy table.
 - Confirm a candidate image tag really exists before proposing it:
   `curl -s "https://hub.docker.com/v2/repositories/library/golang/tags?name=1.27&page_size=25"`
-  (use `valkey/valkey`, `nginxinc/nginx-unprivileged`, `library/node`,
+  (use `valkey/valkey`, `nginx/nginx-unprivileged`, `library/node`,
   `library/alpine` for the others). Prefer a tag that is also available in the
   `-alpine` variant the project already uses.
 
