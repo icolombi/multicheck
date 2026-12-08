@@ -831,7 +831,7 @@ COPY . .
 RUN go build -o multicheck
 
 # Stage 2: Runtime
-FROM alpine:3.24
+FROM alpine:3.25
 COPY --from=builder /app/multicheck .
 CMD ["./multicheck"]
 ```
