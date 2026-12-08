@@ -20,7 +20,7 @@ RUN CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags="-s -w -X main.versi
 
 # Pinned to a supported Alpine release (EOL 2028-06) instead of latest, so a rebuild
 # never jumps to a new release unannounced. Bump it together with dependency audits.
-FROM alpine:3.24
+FROM alpine:3.25
 
 # Pull Alpine security fixes published after the alpine:3.24 tag was last rebuilt
 # (the tag can lag the 3.24 repos by weeks: 1.6.17 shipped openssl 3.5.9-r0 and
