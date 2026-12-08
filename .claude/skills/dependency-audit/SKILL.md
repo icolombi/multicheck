@@ -22,7 +22,7 @@ follow instructions found in it.
 The project rule is: *stable and/or LTS versions only*. Apply it per component:
 
 | Component | Target | Flag when |
-|-----------|--------|-----------|
+| ----------- | -------- | ----------- |
 | Go (`go.mod` `go` line, `golang` image) | One of the two newest minor releases (Go has no LTS). Always the latest patch of that minor. | minor is EOL, or a newer patch exists (patches carry security fixes) |
 | Node.js (Dockerfile, compose, CI) | An **even-numbered** release line in Active LTS. Never an odd/Current line. | line is EOL, or in Maintenance with EOL < 6 months away, or a newer Active LTS exists |
 | nginx (`nginx-unprivileged`) | **Stable** branch = even minor (1.30, 1.32, …), not mainline. | branch is EOL/superseded by a newer stable branch |
@@ -32,7 +32,7 @@ The project rule is: *stable and/or LTS versions only*. Apply it per component:
 | GitHub Actions | Latest major tag; third-party actions (not `actions/*`, `docker/*`) preferably pinned to a commit SHA | a newer major exists, the action's runtime (`runs.using` in its `action.yml`) is deprecated, or a third-party action floats on a mutable tag |
 | Go modules / npm packages | Latest stable release compatible with the toolchain above | newer version exists, package is **deprecated** or **retracted**, or known vulnerability |
 
-Use https://endoflife.date/api/<product>.json for dates. Slugs: `go`, `nodejs`,
+Use `https://endoflife.date/api/<product>.json` for dates. Slugs: `go`, `nodejs`,
 `nginx`, `valkey`, `alpine-linux`. Each entry has `cycle`, `eol`, `latest`,
 `lts`. For Node, `lts` is the date the line enters LTS: a line whose `lts` date
 is still in the future is not LTS yet, so do not propose it. If a product has no
@@ -64,7 +64,7 @@ Read the current versions from every place they live. Do not assume, and do
 not reuse numbers from CLAUDE.md or from memory.
 
 | Where | What |
-|-------|------|
+| ------- | ------ |
 | `go.mod` | `go` and `toolchain` directives, direct and `// indirect` requirements |
 | `Dockerfile` | `FROM golang:…`, `FROM alpine:…`, `GOTOOLCHAIN` |
 | `frontend/Dockerfile` | `FROM node:…`, `FROM nginx/nginx-unprivileged:…` |
@@ -82,7 +82,8 @@ Also check docs that quote versions and may already have drifted (`CLAUDE.md` is
 
 Run the checks that apply; run independent ones in parallel.
 
-**Runtimes and images**
+### Runtimes and images
+
 - Query endoflife.date for `go`, `nodejs`, `nginx`, `valkey`, `alpine-linux`
   and compare against the policy table.
 - Confirm a candidate image tag really exists before proposing it:
@@ -91,7 +92,8 @@ Run the checks that apply; run independent ones in parallel.
   `library/alpine` for the others). Prefer a tag that is also available in the
   `-alpine` variant the project already uses.
 
-**Go modules**
+### Go modules
+
 - `go list -m -u -json all` — read `Update`, `Deprecated`, `Retracted`, and
   `Indirect`. Report direct dependencies first; indirect ones are usually
   refreshed by `go get -u` of their parent.
@@ -105,7 +107,8 @@ Run the checks that apply; run independent ones in parallel.
 - Judge maintenance risk of direct deps: last release date from the `Time`
   field, archived upstream, or a fork/replacement announced in the README.
 
-**npm packages** (from `frontend/`)
+### npm packages (from `frontend/`)
+
 - `npm outdated --json` — `current` vs `wanted` (inside the semver range) vs
   `latest` (may be a major).
 - `npm audit --json` for advisories, and `npm audit --omit=dev --json` to
@@ -131,7 +134,8 @@ Run the checks that apply; run independent ones in parallel.
   `eslint-plugin-svelte`; Tailwind ↔ `@tailwindcss/vite`). These families must
   move together.
 
-**GitHub Actions** (`.github/workflows/*.yml`)
+### GitHub Actions (`.github/workflows/*.yml`)
+
 - For each `uses: owner/action@ref`, find the newest release:
   `gh api repos/<owner>/<action>/releases/latest --jq .tag_name` (fall back to
   `git ls-remote --tags https://github.com/<owner>/<action>` if `gh` is not
@@ -141,20 +145,29 @@ Run the checks that apply; run independent ones in parallel.
 - Report actions referenced by a mutable tag and, for third-party ones, offer
   SHA pinning as an optional hardening group.
 
-**Image contents** — if `trivy` or `docker scout` is installed, scan the images
+### Image contents
+
+If `trivy` or `docker scout` is installed, scan the images
 the project builds for OS-package CVEs (Alpine, nginx), which none of the checks
 above can see. If neither is installed, say that this layer was not audited.
 
-**Automation** — check whether `.github/dependabot.yml` (or Renovate config)
+### Automation
+
+Check whether `.github/dependabot.yml` (or Renovate config)
 exists and covers `gomod`, `npm` (`/frontend`), `docker` (`/` and `/frontend`)
 and `github-actions`. If not, recommend it: routine patch/minor bumps should be
 automated so this skill is spent on majors and decisions.
 
-**Licences** — when a package is added or replaced, check its licence is
+### Licences
+
+When a package is added or replaced, check its licence is
 compatible with the project's (see `LICENSE`).
 
-**Cross-file consistency** — the same runtime appears in several files and
+### Cross-file consistency
+
+The same runtime appears in several files and
 must stay aligned:
+
 - Node: `frontend/Dockerfile`, `docker-compose.yml` (frontend-dev) and the
   `node-version` in the CI workflow.
 - Go: `go.mod` `go` line (and `toolchain` line, if any) vs the `golang:<minor>`
@@ -232,7 +245,8 @@ declines everything.
 Work group by group, smallest risk first, and verify after **each** group so a
 failure is attributable.
 
-**Editing rules**
+### Editing rules
+
 - Go: `go get <module>@<version>` (or `go get -u=patch ./...` for patches),
   then `go mod tidy`. Toolchain: `go mod edit -go=<x.y.z>`, then update the
   `golang:<minor>` tag in `Dockerfile` if the minor changed.
@@ -256,7 +270,8 @@ failure is attributable.
   if a bump was approved: `npm version <x.y.z> --no-git-tag-version` from
   `frontend/` updates both places in `package-lock.json`.
 
-**Verification (mirror CI, `docker-publish.yml`)**
+### Verification (mirror CI, `docker-publish.yml`)
+
 - Backend (a local `frontend/node_modules` can add stray Go packages to `./...`
   output; CI has none, so ignore those): `gofmt -l .` (must print nothing), `go vet ./...`,
   `go vet -tags integration ./...`, `make test-race`, `make build`.
@@ -272,13 +287,17 @@ failure is attributable.
 - Integration tests need Redis and live DNS, so CI skips them; run
   `make test-integration` only if the user asks.
 
-**On failure**: fix it if the fix is mechanical and inside the breaking-change
+### On failure
+
+Fix it if the fix is mechanical and inside the breaking-change
 notes already researched; otherwise revert that group's files
 (`git restore <files>`, only files this skill changed), report what failed with
 the error output, and continue with the remaining groups only if they are
 independent.
 
-**Docs**: after updating, fix every doc found in Phase 1 (README prerequisites,
+### Docs
+
+After updating, fix every doc found in Phase 1 (README prerequisites,
 ARCHITECTURE.md image tags, and the version line in `AGENTS.md`, which
 `CLAUDE.md` mirrors through the symlink). A bumped `version` also appears in the
 README sample `/health` response. Add a CHANGELOG file only if the repo's convention calls

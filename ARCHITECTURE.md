@@ -512,7 +512,7 @@ interval old.
 
 ## Frontend Architecture
 
-### Overview
+### Frontend Overview
 
 The frontend is a modern, responsive web application built with **SvelteKit 5** that provides a user-friendly interface for the Multicheck API. Located in the `frontend/` directory, it offers both basic and advanced blacklist checking capabilities.
 
@@ -778,7 +778,7 @@ Dedicated page for system monitoring:
 - **Intelligent key generation**: Hash-based keys for POST endpoints ensure cache consistency
 - **Order independence**: Blacklist array order doesn't affect cache key
 
-### Connection Pooling
+### Connection and Resolver Reuse
 
 - **Redis pool**: Reuse of Redis connections (MaxActive: 64 by default, configurable)
 - **DNS resolver**: Custom resolver with nameserver pool for redundancy
