@@ -851,7 +851,7 @@ services:
       network_mode: host
   
    valkey:
-      image: docker.io/valkey/valkey:9.1.4-alpine
+      image: docker.io/valkey/valkey:9.1.5-alpine
       network_mode: host
       command: valkey-server /usr/local/etc/valkey/valkey.conf
       volumes:
