@@ -1,6 +1,6 @@
 module multicheck
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/dchest/validator v1.0.0

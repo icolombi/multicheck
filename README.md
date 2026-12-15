@@ -388,7 +388,7 @@ Checks the service status, Redis connectivity, and uptime.
   "RedisConnections": 1,
   "CachedItems": 42,
   "Uptime": 3600000000000,
-  "GoVersion": "go1.27.4",
+  "GoVersion": "go1.27.5",
   "Version": "1.6.19",
   "MemoryAlloc": 2048
 }
