@@ -806,6 +806,14 @@ npm run lint         # Prettier check + ESLint
 
 Contributions, issues, and feature requests are welcome!
 
+The repository ships a [pre-commit](https://pre-commit.com) configuration that scans
+staged changes for secrets with [gitleaks](https://github.com/gitleaks/gitleaks).
+Enable it once per clone:
+
+```bash
+pre-commit install
+```
+
 ## Support the project ❤️
 
 If this project is useful to you, you can buy me a coffee ☕  
