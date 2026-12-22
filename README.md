@@ -713,7 +713,8 @@ docker compose up -d
 
 The `docker-compose.yml` file starts Multicheck alongside [Valkey](https://valkey.io)
 (a Redis-compatible cache). All services use `network_mode: host`, so the backend
-reaches the cache at `127.0.0.1:6379`.
+reaches the cache at `127.0.0.1:6379`. `valkey.conf` binds to loopback only, because
+the cache has no password and the host network would expose it to the LAN.
 
 ## ☁️ Azure Deployment
 
