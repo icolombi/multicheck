@@ -42,7 +42,7 @@ variable "image_tag" {
 variable "valkey_image" {
   description = "Valkey image used as an in-memory cache sidecar."
   type        = string
-  default     = "docker.io/valkey/valkey:9.1.5-alpine"
+  default     = "docker.io/valkey/valkey:9.2.2-alpine"
 }
 
 variable "max_replicas" {
