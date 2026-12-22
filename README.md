@@ -389,7 +389,7 @@ Checks the service status, Redis connectivity, and uptime.
   "CachedItems": 42,
   "Uptime": 3600000000000,
   "GoVersion": "go1.27.5",
-  "Version": "1.6.20",
+  "Version": "1.6.21",
   "MemoryAlloc": 2048
 }
 ```
