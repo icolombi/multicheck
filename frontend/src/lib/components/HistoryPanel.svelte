@@ -82,8 +82,8 @@
 	{:else}
 		<div class="space-y-2 max-h-[600px] overflow-y-auto">
 			{#each items as item (item.id)}
-				{@const Icon = getTypeIcon(item)}
-				{@const verdict = verdictOf(item.result)}
+				{const Icon = $derived(getTypeIcon(item))}
+				{const verdict = $derived(verdictOf(item.result))}
 				<button
 					onclick={() => onSelect(item)}
 					class={`w-full text-left rounded-lg border ${getStatusClass(item)} bg-card p-3 hover:bg-accent transition-colors`}
