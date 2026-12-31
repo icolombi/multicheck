@@ -248,6 +248,11 @@ verification jobs: `verify-backend` (gofmt, `go vet` with and without the
 — **do not remove it**: images were previously published from code no automated
 check had ever seen.
 
+The verification jobs also run on every pull request to `master`, Dependabot's
+included. The `build` job is skipped there (`if: github.event_name != 'pull_request'`)
+and is the only one granted `packages: write`: **keep both**, so code that has not
+been merged is never published and never runs with write access to GHCR.
+
 The `build` job passes `APK_REFRESH=${{ github.run_id }}` to bust the layer cache
 of `RUN apk upgrade` in `frontend/Dockerfile`. **Do not remove it**: with the `gha`
 cache that step otherwise stays `CACHED` for as long as the base image digest does

@@ -687,7 +687,8 @@ make test-integration
 
 ## 🔄 Continuous Integration
 
-`.github/workflows/docker-publish.yml` runs on pushes to `master` and on `v*` tags:
+`.github/workflows/docker-publish.yml` runs on pushes to `master`, on `v*` tags and on
+pull requests to `master` (verification jobs only, nothing is published):
 
 1. **`verify-backend`** — `gofmt` check, `go vet` (with and without the `integration` tag), and `go test -race`
 2. **`verify-frontend`** — `npm ci`, `npm run check`, `npm run lint`, `npm run build`

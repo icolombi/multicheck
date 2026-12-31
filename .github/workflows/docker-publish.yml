@@ -4,10 +4,13 @@ on:
   push:
     branches: [master]
     tags: ['v*']
+  # Pull requests (Dependabot's included) run the verification jobs only, so an
+  # update is tested before the merge instead of after it.
+  pull_request:
+    branches: [master]
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
   # Runners are pinned to an LTS image: ubuntu-latest moves to a new release on
@@ -78,7 +81,13 @@ jobs:
 
   build:
     needs: [verify-backend, verify-frontend]
+    # Never publish images from code that has not been merged.
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
+    # Only this job pushes to GHCR: pull request code never runs with write access.
+    permissions:
+      contents: read
+      packages: write
     strategy:
       matrix:
         include:
